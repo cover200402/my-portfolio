@@ -155,10 +155,15 @@
       font-size: 12px;
     }
 
+    .hero-photo-box.has-photo {
+      padding: 0;
+    }
+
     .hero-photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .hero-bottom {
@@ -355,6 +360,35 @@
       color: #A1A1AA;
     }
 
+    .exp-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .exp-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .exp-link-btn:hover {
+      background: #8FB9AA;
+      color: #142420;
+      border-color: #8FB9AA;
+    }
+
     .exp-badge {
       padding: 5px 11px;
       border-radius: 999px;
@@ -463,7 +497,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 14px;
-      max-width: 680px;
+      max-width: 760px;
       margin-bottom: 24px;
     }
 
@@ -613,6 +647,9 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .award-card-light .award-year {
@@ -629,6 +666,27 @@
     .award-card-light p {
       font-size: 13px;
       color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .award-link-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      transition: var(--transition);
+    }
+
+    .award-link-dark:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Contact Section */
@@ -826,7 +884,7 @@
         gap: 8px;
       }
 
-      .exp-badge {
+      .exp-right {
         justify-self: start;
       }
 
@@ -861,9 +919,7 @@
           <h1 class="hero-name" id="heroName">이름 입력</h1>
         </div>
         <div class="hero-photo-box" id="heroPhoto">
-          <!-- 프로필 사진을 넣으려면 아래 주석을 풀고 파일 경로를 입력하세요 -->
-          <img src="profile.jpg" alt="프로필 사진" />
-          <span>PROFILE PHOTO<br/>(이미지 경로 연결 영역)</span>
+          <span>PROFILE PHOTO</span>
         </div>
       </div>
 
@@ -884,10 +940,10 @@
         <span class="section-eyebrow">ABOUT</span>
         <h2>소비자의 공감을<br/>실제 반응과 보도로 연결합니다</h2>
         <p class="about-lead">
-          “릴스 단일 조회수 14.6만 회 · 전문 매체(매드타임스) 언론 보도 달성”
+          “릴스 단일 조회수 14.6만 회 · 11월 11일 ‘광고 생일잔치’ 120명 참여 기획·운영”
         </p>
         <p class="about-desc">
-          좋은 광고와 PR은 일방적인 메시지 전달이 아니라, 타깃이 처한 상황과 고민을 먼저 읽는 데서 시작한다고 믿습니다. 시즈널 쇼핑 고민을 해결한 패션 큐레이션 릴스로 14.6만 뷰와 3.3천 건의 저장을 이끌어냈고, 교내 광고 동아리 ‘애드어바웃’에서 기획한 광고의 날 행사는 전문 매체 언론 보도로 이어졌습니다.
+          좋은 광고와 PR은 일방적인 메시지 전달이 아니라, 타깃이 처한 상황과 고민을 먼저 읽는 데서 시작한다고 믿습니다. 시즈널 쇼핑 고민을 해결한 패션 큐레이션 릴스로 14.6만 뷰와 3.3천 건의 저장을 이끌어냈고, 교내 광고 동아리 ‘애드어바웃’에서는 11월 11일 광고의 날을 맞아 무심코 넘기던 광고를 학생들이 직접 즐기고 자신의 취향을 표현하는 참여형 행사 ‘광고 생일잔치’를 기획·운영해 럭키드로우 기준 총 120명의 참여를 이끌어냈습니다.
         </p>
         <p class="about-desc">
           또한 VLLO 공식 대학생 엠버서더, 질병관리청 결핵ZERO 서포터즈 팀장, 3D Fous 인턴십과 체험형 전시·게임 기획을 거치며 디지털 바이럴 콘텐츠부터 공공 캠페인, 체험형(BTL) 브랜드 경험까지 폭넓게 실행해 왔습니다.
@@ -966,13 +1022,14 @@
     /**
      * =========================================================================
      * [포트폴리오 데이터 설정 영역]
-     * 아래 항목들만 수정하면 전체 웹페이지 내용이 자동으로 업데이트됩니다.
+     * 아래 url 부분에 실제 작품 링크, 인스타그램 주소, 첨부파일명만 넣어주면 됩니다!
      * =========================================================================
      */
     const PORTFOLIO_DATA = {
       profile: {
-        name: "신지혜", // ← 본인의 이름 또는 활동명으로 변경하세요
-        slogan: "타깃의 시선을 멈추고 행동을 이끄는 광고·PR 브랜드 경험을 설계합니다.",
+        name: "홍길동", // ← 본인의 이름 또는 활동명으로 변경하세요
+        photoUrl: "profile.jpg",
+        slogan: "타깃의 시선을 멈추고 행동을 이끄는 브랜드 경험을 설계합니다.",
         tags: [
           "#IMC·캠페인기획",
           "#PR·언론홍보",
@@ -982,7 +1039,7 @@
         ],
         metrics: [
           { value: "14.6만 회", label: "인스타 릴스 단일 조회수 (저장 3.3천)" },
-          { value: "언론 보도 · 수상", label: "매드타임스 기사 보도 · 쿠이프 장려상" },
+          { value: "총 120명 참여", label: "11월 11일 참여형 행사 ‘광고 생일잔치’ 기획·운영" },
           { value: "공식 수료 · 리딩", label: "VLLO 엠버서더 · 결핵ZERO 서포터즈 팀장" }
         ]
       },
@@ -1001,55 +1058,76 @@
           period: "2026.12",
           title: "미래 운동회 인터랙티브 프로그램 기획·제작",
           subtitle: "창의콘텐츠 제작세미나 · 세대 통합 체험형 이벤트 기획",
-          badge: "기획·제작"
+          badge: "기획·제작",
+          links: []
         },
         {
           period: "2026.10",
           title: "수궁야행 진로 탐색 인터랙티브 전시 기획·제작",
           subtitle: "창의콘텐츠 제작세미나 · 관객 참여형 전시 경험 설계",
-          badge: "기획·제작"
+          badge: "기획·제작",
+          links: [
+            { label: "수궁야행 작품 보기", url: "https://sugung-treasure-room.gardenloon1.chatgpt.site/" },
+            { label: "현장 스케치 게시물 보기", url: "https://www.instagram.com/p/DfQuNZPEtSo/?gwpx=ZDhhNGhpcG84OXg0" }
+          ]
         },
         {
           period: "2026.09 – 현재",
           title: "패션 큐레이션 인스타그램 릴스 채널 운영",
           subtitle: "시즈널 쇼핑 니즈 타기팅 숏폼 기획 · 단일 조회 14.6만 회 달성",
-          badge: "운영 중"
+          badge: "운영 중",
+          links: []
         },
         {
-          period: "2026.04 – 2026.11",
+          period: "2026.04 – 현재",
           title: "질병관리청 결핵ZERO 서포터즈 팀장",
-          subtitle: "공공 보건 캠페인 영상 콘텐츠 기획·제작 및 팀 총괄",
-          badge: "팀장"
+          subtitle: "공공 보건 캠페인 영상 콘텐츠 기획·제작 및 팀 총괄 (@tb_on_air)",
+          badge: "팀장 · 활동 중",
+          links: [
+            { label: "인스타그램 (@tb_on_air)", url: "https://www.instagram.com/tb_on_air/" }
+          ]
         },
         {
           period: "2026.04 – 2026.10",
           title: "2026 VLLO(블로) 대학생 엠버서더",
           subtitle: "주식회사 비모소프트 공식 엠버서더 미션 완수 및 수료",
-          badge: "수료 완료"
+          badge: "수료 완료",
+          links: [
+            { label: "수료증 보기", url: "vllo-certificate.png" }
+          ]
         },
         {
           period: "2026.01",
           title: "3D Fous 표준현장실습 인턴",
           subtitle: "고령자 대상 치매 예방 기능성 게임 프로토타입 1개월 내 기획·개발",
-          badge: "인턴십"
+          badge: "인턴십",
+          links: []
         },
         {
           period: "2025.10 – 2025.11",
           title: "쿠이프(CUIF) 천생연분팀 지역 관광 브랜딩 기획",
           subtitle: "연천 체류형 러닝 브랜드 경험 제안 · 장려상 수상",
-          badge: "장려상"
+          badge: "장려상",
+          links: [
+            { label: "기획서 보기", url: "yeoncheon.pptx" },
+            { label: "상장 보기", url: "cuif-award.pdf" }
+          ]
         },
         {
           period: "2025.03 – 현재",
           title: "교내 광고동아리 ‘애드어바웃’",
-          subtitle: "광고의 날 행사 기획·운영(매드타임스 보도), 카드뉴스·굿즈 제작, 기획서 분석",
-          badge: "활동 중"
+          subtitle: "11월 11일 참여형 행사 ‘광고 생일잔치’ 기획·진행 (총 120명 참여 · 토퍼 35·송판 50·단어찾기 30)",
+          badge: "활동 중",
+          links: [
+            { label: "매드타임스 기사 보기", url: "https://www.madtimes.co.kr/news/articleView.html?idxno=29627" }
+          ]
         },
         {
           period: "2024 – 2025",
           title: "AI의료데이터 전공 학생회 홍보부 부원",
           subtitle: "2년간 전공 공식 인스타그램 운영 및 온·오프라인 홍보 콘텐츠 제작",
-          badge: "2년 활동"
+          badge: "2년 활동",
+          links: []
         }
       ],
 
@@ -1057,23 +1135,26 @@
         {
           num: "01",
           period: "2025.03 – 현재",
-          category: "PR · 광고동아리",
-          filterKey: "PR·캠페인",
-          title: "교내 광고동아리 ‘애드어바웃’ 광고의 날 행사 기획 및 언론 보도",
-          summary: "교내 광고동아리 애드어바웃에서 광고의 날 행사를 기획·실행하고, 카드뉴스·굿즈 제작 및 광고기획서 분석 프로젝트를 수행했습니다. 행사 기획력과 실행력을 인정받아 광고 전문 매체 매드타임스(MADTimes)에 보도되었습니다.",
+          category: "체험형(BTL) · 캠페인 기획",
+          filterKey: "체험형·BTL",
+          title: "11월 11일 광고의 날 참여형 행사 ‘광고 생일잔치’ 기획 및 운영",
+          summary: "광고의 날(11월 11일)을 맞아 평소 무심코 지나치던 광고를 학생들이 직접 즐기고 자신의 취향을 표현하는 경험으로 전환하고자 참여형 행사 ‘광고 생일잔치’를 기획·진행했습니다. 케이크 토퍼(35명), 송판 게임(50명), 단어 찾기(30명) 부스를 운영해 럭키드로우 뽑기 수 기준 총 120명의 자발적 참여를 이끌었습니다.",
           stats: [
-            { value: "매드타임스 보도", label: "전문 매체 언론 홍보 성과" },
-            { value: "IMC 실행", label: "행사 기획 · 카드뉴스 · 굿즈 제작" }
+            { value: "총 120명 참여", label: "11/11 ‘광고 생일잔치’ (럭키드로우 기준)" },
+            { value: "송판 50 · 토퍼 35", label: "단어 찾기 30명 부스별 체험 참여" },
+            { value: "취향 표현 BX", label: "수동적 시청 → 능동적 참여 경험 전환" }
           ],
-          externalLink: {
-            label: "매드타임스 기사 보기",
-            url: "https://www.madtimes.co.kr/news/articleView.html?idxno=29627"
-          },
+          externalLinks: [
+            {
+              label: "행사 보도 기사 보기",
+              url: "https://www.madtimes.co.kr/news/articleView.html?idxno=29627"
+            }
+          ],
           star: {
-            S: "교내 광고동아리 애드어바웃 활동 중 대학생 시각의 광고 크리에이티브와 기획 역량을 대내외에 알릴 수 있는 '광고의 날' 행사를 준비했습니다.",
-            T: "단순 교내 행사에 그치지 않고, 대중과 업계가 주목할 수 있는 메시지와 시각 콘텐츠를 결합해 실질적인 PR 파급력을 만드는 것이 목표였습니다.",
-            A: "타깃 공감을 이끄는 카드뉴스와 현장 굿즈를 기획·제작하고, 광고기획서 분석 스터디와 포토샵 실무 소모임을 통해 콘텐츠 완성도를 높여 행사를 운영했습니다.",
-            R: "행사의 기획 의도와 현장 성과가 광고 전문 매체 매드타임스(MADTimes)에 정식 기사로 보도되며 대외 홍보 성과를 거두었습니다."
+            S: "대학생들이 일상 속에서 매일 접하는 광고를 일방적이고 무심하게 스쳐 지나가는 대상으로만 인식한다는 점에 주목했습니다.",
+            T: "11월 11일 광고의 날을 맞아, 광고를 보는 대상이 아니라 학생들이 직접 체험하고 자신의 취향과 감각을 표현하는 즐거운 브랜드 경험(‘광고 생일잔치’)으로 재해석하는 것이 목표였습니다.",
+            A: "생일잔치 콘셉트에 맞춰 취향을 담는 케이크 토퍼(35명), 에너지를 발산하는 송판 게임(50명), 광고 메시지를 탐색하는 단어 찾기(30명) 부스와 카드뉴스·굿즈를 기획·운영하고 럭키드로우로 현장 몰입도를 높였습니다.",
+            R: "럭키드로우 뽑기 수 기준 총 120명의 학우가 참여하며 광고를 친근한 놀이와 자기표현의 장으로 경험했고, 현장의 기획 취지는 외부 전문 매체(매드타임스) 기사로도 소개되었습니다."
           }
         },
         {
@@ -1089,7 +1170,7 @@
             { value: "2.9천 회", label: "게시물 공유 수" },
             { value: "+82명", label: "단일 콘텐츠 팔로워 순증" }
           ],
-          externalLink: null,
+          externalLinks: [],
           star: {
             S: "에이블리 블랙프라이데이 시즌을 맞아 수많은 할인 상품 속에서 무엇을 사야 할지 결정하지 못하는 20대 패션 소비자의 고민을 포착했습니다.",
             T: "단순 상품 나열이 아니라 시청자가 '나중에 다시 보고 구매하고 싶게 만드는' 실용적 큐레이션 콘텐츠로 높은 저장·공유 지표를 달성하는 것이 과제였습니다.",
@@ -1108,7 +1189,10 @@
             { value: "장려상 수상", label: "쿠이프(CUIF) 아이디어 기획" },
             { value: "체류형 BX", label: "자연환경 × 러닝 라이프스타일 결합" }
           ],
-          externalLink: null,
+          externalLinks: [
+            { label: "연천 기획서 보기", url: "yeoncheon.pptx" },
+            { label: "상장 보기", url: "cuif-award.pdf" }
+          ],
           star: {
             S: "연천군은 풍부한 자연환경을 보유하고 있음에도 방문객의 체류 시간이 짧고 젊은 세대가 능동적으로 참여할 만한 콘텐츠가 부족한 상황이었습니다.",
             T: "대규모 신규 시설 구축 없이 기존 자연 자원을 활용해 관광객의 체류 시간을 늘리고 재방문을 유도하는 지속가능한 지역 브랜딩 전략이 필요했습니다.",
@@ -1127,7 +1211,9 @@
             { value: "6개월 완수", label: "2026.04.01 – 2026.10.08 수료" },
             { value: "비모소프트", label: "공식 대학생 엠버서더 인증" }
           ],
-          externalLink: null,
+          externalLinks: [
+            { label: "수료증 보기", url: "vllo-certificate.png" }
+          ],
           star: {
             S: "영상 편집 앱 시장 경쟁이 치열해지는 가운데, Z세대 대학생 크리에이터들에게 VLLO만의 직관적인 편집 기능과 활용성을 자연스럽게 전달할 필요가 있었습니다.",
             T: "6개월간 부여되는 정기 브랜드 미션을 성실히 수행하며 타깃 눈높이에 맞는 영상 사례를 제작하는 것이 과제였습니다.",
@@ -1137,21 +1223,23 @@
         },
         {
           num: "05",
-          period: "2026.04 – 2026.11",
+          period: "2026.04 – 현재",
           category: "공공 PR · 캠페인 리딩",
           filterKey: "PR·캠페인",
           title: "질병관리청 결핵ZERO 서포터즈 팀장 및 영상 캠페인 총괄",
-          summary: "질병관리청 공식 결핵 예방 캠페인 서포터즈의 팀장으로서, 대중에게 어렵게 느껴질 수 있는 보건·의료 정보를 친근한 영상 콘텐츠로 재해석해 기획·제작하고 팀 협업 일정을 총괄했습니다.",
+          summary: "질병관리청 공식 결핵 예방 캠페인 서포터즈(@tb_on_air)의 팀장으로서, 대중에게 어렵게 느껴질 수 있는 보건·의료 정보를 친근한 영상 콘텐츠로 재해석해 기획·제작하고 팀 협업 일정을 총괄하고 있습니다.",
           stats: [
             { value: "팀장 리딩", label: "콘텐츠 기획·제작 및 팀 총괄" },
-            { value: "8개월 활동", label: "질병관리청 공식 공공 캠페인" }
+            { value: "활동 진행 중", label: "질병관리청 공식 공공 캠페인 (@tb_on_air)" }
           ],
-          externalLink: null,
+          externalLinks: [
+            { label: "결핵 서포터즈 인스타그램 (@tb_on_air)", url: "https://www.instagram.com/tb_on_air/" }
+          ],
           star: {
             S: "결핵 예방과 조기 검진의 중요성을 일반 대중, 특히 청년층에게 경각심과 함께 이해하기 쉽게 전달해야 하는 공공 PR 과제였습니다.",
             T: "팀장으로서 팀원들의 역량을 조율해 정해진 기간 내에 메시지의 정확성과 콘텐츠 흥미를 모두 갖춘 영상 시리즈를 제작해야 했습니다.",
             A: "기획 회의 주도, 스토리보드 설계, 촬영·편집 디렉팅을 총괄하며 어려운 의학 용어를 일상 언어와 시각 연출로 풀어냈습니다.",
-            R: "2026년 4월부터 11월까지 공공 캠페인 콘텐츠를 안정적으로 발행하며 팀 단위 PR 프로젝트를 성공적으로 이끌었습니다."
+            R: "2026년 4월부터 현재까지 공식 계정(@tb_on_air)을 통해 공공 캠페인 콘텐츠를 안정적으로 발행하며 팀 단위 PR 프로젝트를 이끌고 있습니다."
           }
         },
         {
@@ -1165,7 +1253,10 @@
             { value: "3개 프로젝트", label: "전시 · 운동회 · 인턴십 프로토타입" },
             { value: "수업 예시작", label: "1개월 내 시연 및 우수 사례 선정" }
           ],
-          externalLink: null,
+          externalLinks: [
+            { label: "수궁야행 작품 바로가기", url: "https://sugung-treasure-room.gardenloon1.chatgpt.site/" },
+            { label: "현장 스케치 게시물 보기", url: "https://www.instagram.com/p/DfQuNZPEtSo/?gwpx=ZDhhNGhpcG84OXg0" }
+          ],
           star: {
             S: "타깃(진로 고민 대학생, 고령자 등)이 추상적인 설명이나 기존 방식에 쉽게 몰입하지 못하는 문제를 해결할 참여형 경험 설계가 필요했습니다.",
             T: "사용자 스스로 행동하고 결과를 얻어가는 인터랙티브 구조(전시 결과지, 스마트폰 모션 릴레이, 꽃정원 UI)를 단기간 내 구현하는 것이 과제였습니다.",
@@ -1177,11 +1268,11 @@
 
       featuredAwards: [
         {
-          tag: "언론 보도 성과",
+          tag: "교내 캠페인 기획 · 매체 소개",
           year: "2026",
-          title: "매드타임스(MADTimes) 광고의 날 행사 보도",
-          desc: "교내 광고동아리 ‘애드어바웃’에서 기획·운영한 광고의 날 행사의 크리에이티브와 현장 기획력이 광고 전문 매체 기사로 소개되었습니다.",
-          linkLabel: "기사 원문 보기",
+          title: "11월 11일 참여형 행사 ‘광고 생일잔치’ 기획·운영",
+          desc: "무심코 넘기던 광고를 취향 표현 경험으로 전환한 참여형 행사(총 120명 참여 · 토퍼 35·송판 50·단어찾기 30)로 매드타임스(MADTimes)에 소개되었습니다.",
+          linkLabel: "관련 기사 보기",
           linkUrl: "https://www.madtimes.co.kr/news/articleView.html?idxno=29627"
         },
         {
@@ -1189,8 +1280,10 @@
           year: "2025",
           title: "쿠이프(CUIF) 장려상 수상",
           desc: "천생연분팀 기획 담당 · 연천 자연 관광의 체류 시간 확장을 위한 러닝 브랜드 경험 제안으로 수상의 성과를 거두었습니다.",
-          linkLabel: null,
-          linkUrl: null
+          links: [
+            { label: "기획서 보기", url: "yeoncheon.pptx" },
+            { label: "상장 보기", url: "cuif-award.pdf" }
+          ]
         }
       ],
 
@@ -1198,23 +1291,29 @@
         {
           year: "2026.04 – 2026.10",
           title: "2026 VLLO 대학생 엠버서더 수료",
-          desc: "주식회사 비모소프트 공식 엠버서더 미션 완수"
+          desc: "주식회사 비모소프트 공식 엠버서더 미션 완수",
+          linkLabel: "수료증 보기",
+          linkUrl: "vllo-certificate.png"
         },
         {
-          year: "2026.04 – 2026.11",
+          year: "2026.04 – 현재",
           title: "질병관리청 결핵ZERO 서포터즈",
-          desc: "팀장 역임 · 공공 보건 영상 콘텐츠 기획 및 제작"
+          desc: "팀장 활동 중 · 공공 보건 영상 콘텐츠 기획 및 제작 (@tb_on_air)",
+          linkLabel: "인스타그램 (@tb_on_air)",
+          linkUrl: "https://www.instagram.com/tb_on_air/"
         },
         {
           year: "2026.01",
           title: "3D Fous 표준현장실습 수료",
-          desc: "인턴십 프로토타입 개발 시연 및 전공 수업 예시작 선정"
+          desc: "인턴십 프로토타입 개발 시연 및 전공 수업 예시작 선정",
+          linkLabel: null,
+          linkUrl: null
         }
       ],
 
       contact: [
-        { label: "EMAIL (클릭 시 복사)", value: "cover200402@gmail.com", copyable: true },
-        { label: "INSTAGRAM / PORTFOLIO", value: "@6.00zee", copyable: false }
+        { label: "EMAIL (클릭 시 복사)", value: "your.email@example.com", copyable: true },
+        { label: "INSTAGRAM / PORTFOLIO", value: "@your_account", copyable: false }
       ]
     };
 
@@ -1223,10 +1322,39 @@
      * [렌더링 및 인터랙션 스크립트]
      * =========================================================================
      */
+    function renderHeroPhoto() {
+      const box = document.getElementById("heroPhoto");
+      const url = (PORTFOLIO_DATA.profile.photoUrl || "").trim();
+      if (!url) return;
+
+      const img = document.createElement("img");
+      img.alt = "프로필 사진";
+      img.src = url;
+
+      img.onload = () => {
+        box.innerHTML = "";
+        box.classList.add("has-photo");
+        box.appendChild(img);
+      };
+
+      const baseName = url.replace(/\.[^/.]+$/, "");
+      const fallbacks = [`${baseName}.jpg`, `${baseName}.png`, `${baseName}.jpeg`, `${baseName}.webp`]
+        .filter(candidate => candidate !== url);
+
+      let tryIdx = 0;
+      img.onerror = () => {
+        if (tryIdx < fallbacks.length) {
+          img.src = fallbacks[tryIdx++];
+        } else {
+          box.innerHTML = `<span>PROFILE PHOTO<br/><small style="font-size:11px;">(${url} 파일을 저장소에 올려주세요)</small></span>`;
+        }
+      };
+    }
+
     function renderPortfolio() {
-      // Hero
       document.getElementById("heroName").textContent = PORTFOLIO_DATA.profile.name;
       document.getElementById("heroSlogan").textContent = PORTFOLIO_DATA.profile.slogan;
+      renderHeroPhoto();
 
       const tagsEl = document.getElementById("heroTags");
       tagsEl.innerHTML = PORTFOLIO_DATA.profile.tags
@@ -1242,7 +1370,6 @@
           </div>
         `).join("");
 
-      // Skills
       const skillsEl = document.getElementById("skillsList");
       skillsEl.innerHTML = PORTFOLIO_DATA.skills
         .map((skill, idx) => `
@@ -1252,7 +1379,6 @@
           </div>
         `).join("");
 
-      // Experiences
       const expEl = document.getElementById("expList");
       expEl.innerHTML = PORTFOLIO_DATA.experiences
         .map(exp => `
@@ -1262,11 +1388,17 @@
               <h3>${exp.title}</h3>
               <p>${exp.subtitle}</p>
             </div>
-            <span class="exp-badge">${exp.badge}</span>
+            <div class="exp-right">
+              ${(exp.links || []).map(link => `
+                <a class="exp-link-btn" href="${link.url}" target="_blank" rel="noopener noreferrer">
+                  ↗ ${link.label}
+                </a>
+              `).join("")}
+              <span class="exp-badge">${exp.badge}</span>
+            </div>
           </div>
         `).join("");
 
-      // Filters
       const filterKeys = ["전체", ...new Set(PORTFOLIO_DATA.projects.map(p => p.filterKey))];
       const filtersEl = document.getElementById("projectFilters");
       filtersEl.innerHTML = filterKeys
@@ -1285,32 +1417,41 @@
 
       renderProjects("전체");
 
-      // Awards
       const featuredEl = document.getElementById("awardsFeatured");
       featuredEl.innerHTML = PORTFOLIO_DATA.featuredAwards
-        .map(item => `
-          <div class="award-card-dark">
-            <div>
-              <span class="award-tag">${item.tag}</span>
-              <div class="award-year">${item.year}</div>
-              <h3>${item.title}</h3>
-              <p>${item.desc}</p>
+        .map(item => {
+          const linkList = item.links && item.links.length
+            ? item.links
+            : (item.linkUrl ? [{ label: item.linkLabel, url: item.linkUrl }] : []);
+          const linksHtml = linkList.length
+            ? `<div style="display:flex; flex-wrap:wrap; gap:8px;">${linkList.map(l => `<a class="award-link-light" href="${l.url}" target="_blank" rel="noopener noreferrer">↗ ${l.label}</a>`).join("")}</div>`
+            : "";
+          return `
+            <div class="award-card-dark">
+              <div>
+                <span class="award-tag">${item.tag}</span>
+                <div class="award-year">${item.year}</div>
+                <h3>${item.title}</h3>
+                <p>${item.desc}</p>
+              </div>
+              ${linksHtml}
             </div>
-            ${item.linkUrl ? `<a class="award-link-light" href="${item.linkUrl}" target="_blank" rel="noopener noreferrer">↗ ${item.linkLabel}</a>` : ""}
-          </div>
-        `).join("");
+          `;
+        }).join("");
 
       const subAwardsEl = document.getElementById("awardsSubgrid");
       subAwardsEl.innerHTML = PORTFOLIO_DATA.subAwards
         .map(item => `
           <div class="award-card-light">
-            <div class="award-year">${item.year}</div>
-            <h4>${item.title}</h4>
-            <p>${item.desc}</p>
+            <div>
+              <div class="award-year">${item.year}</div>
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+            ${item.linkUrl ? `<a class="award-link-dark" href="${item.linkUrl}" target="_blank" rel="noopener noreferrer">↗ ${item.linkLabel}</a>` : ""}
           </div>
         `).join("");
 
-      // Contact
       const contactEl = document.getElementById("contactCards");
       contactEl.innerHTML = PORTFOLIO_DATA.contact
         .map(c => `
@@ -1349,11 +1490,11 @@
               <button class="btn-outline" onclick="openStarModal('${proj.num}')">
                 STAR 상세 과정 보기
               </button>
-              ${proj.externalLink ? `
-                <a class="btn-accent" href="${proj.externalLink.url}" target="_blank" rel="noopener noreferrer">
-                  ↗ ${proj.externalLink.label}
+              ${(proj.externalLinks || []).map(link => `
+                <a class="btn-accent" href="${link.url}" target="_blank" rel="noopener noreferrer">
+                  ↗ ${link.label}
                 </a>
-              ` : ""}
+              `).join("")}
             </div>
           </div>
         </article>
