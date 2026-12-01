@@ -564,6 +564,32 @@
       opacity: 0.9;
     }
 
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .project-thumb-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* Awards & Certifications */
     .awards-section {
       background: var(--bg-secondary);
@@ -1027,7 +1053,7 @@
      */
     const PORTFOLIO_DATA = {
       profile: {
-        name: "신지혜", // ← 본인의 이름 또는 활동명으로 변경하세요
+        name: "홍길동", // ← 본인의 이름 또는 활동명으로 변경하세요
         photoUrl: "profile.jpg",
         slogan: "타깃의 시선을 멈추고 행동을 이끄는 브랜드 경험을 설계합니다.",
         tags: [
@@ -1040,7 +1066,7 @@
         metrics: [
           { value: "14.6만 회", label: "인스타 릴스 단일 조회수 (저장 3.3천)" },
           { value: "총 120명 참여", label: "11월 11일 참여형 행사 ‘광고 생일잔치’ 기획·운영" },
-          { value: "공식 수료 · 리딩", label: "VLLO 엠버서더 · 결핵ZERO 서포터즈 팀장" }
+          { value: "수궁야행 전시", label: "인터랙티브 진로 탐색 전시 직접 기획·제작" }
         ]
       },
 
@@ -1074,9 +1100,11 @@
         {
           period: "2026.09 – 현재",
           title: "패션 큐레이션 인스타그램 릴스 채널 운영",
-          subtitle: "시즈널 쇼핑 니즈 타기팅 숏폼 기획 · 단일 조회 14.6만 회 달성",
+          subtitle: "시즈널 쇼핑 니즈 타기팅 숏폼 기획 · 단일 조회 14.6만 회 달성 (@6.00zee)",
           badge: "운영 중",
-          links: []
+          links: [
+            { label: "인스타그램 (@6.00zee)", url: "https://www.instagram.com/6.00zee/" }
+          ]
         },
         {
           period: "2026.04 – 현재",
@@ -1139,6 +1167,10 @@
           filterKey: "체험형·BTL",
           title: "11월 11일 광고의 날 참여형 행사 ‘광고 생일잔치’ 기획 및 운영",
           summary: "광고의 날(11월 11일)을 맞아 평소 무심코 지나치던 광고를 학생들이 직접 즐기고 자신의 취향을 표현하는 경험으로 전환하고자 참여형 행사 ‘광고 생일잔치’를 기획·진행했습니다. 케이크 토퍼(35명), 송판 게임(50명), 단어 찾기(30명) 부스를 운영해 럭키드로우 뽑기 수 기준 총 120명의 자발적 참여를 이끌었습니다.",
+          gallery: [
+            { src: "birthday-1.png", alt: "광고 생일잔치 부스 현장 1" },
+            { src: "birthday-2.png", alt: "광고 생일잔치 부스 현장 2" }
+          ],
           stats: [
             { value: "총 120명 참여", label: "11/11 ‘광고 생일잔치’ (럭키드로우 기준)" },
             { value: "송판 50 · 토퍼 35", label: "단어 찾기 30명 부스별 체험 참여" },
@@ -1164,13 +1196,19 @@
           filterKey: "콘텐츠·바이럴",
           title: "소비자 구매 고민을 해결한 패션 큐레이션 인스타 릴스 운영",
           summary: "대형 할인 시즌(에이블리 블랙프라이데이)에 소비자가 겪는 선택 피로도를 공략해 위시리스트 기반 가성비·트렌드 아이템 큐레이션 릴스를 기획했습니다. 시즈널 타이밍과 저장 유도형 구성을 결합해 높은 바이럴 확산을 이끌었습니다.",
+          gallery: [
+            { src: "reels-1.png", alt: "패션 큐레이션 릴스 화면 1" },
+            { src: "reels-2.png", alt: "패션 큐레이션 릴스 화면 2" }
+          ],
           stats: [
             { value: "14.6만 회", label: "단일 릴스 조회수" },
             { value: "3.3천 회", label: "게시물 저장 수" },
             { value: "2.9천 회", label: "게시물 공유 수" },
             { value: "+82명", label: "단일 콘텐츠 팔로워 순증" }
           ],
-          externalLinks: [],
+          externalLinks: [
+            { label: "패션 계정 인스타그램 (@6.00zee)", url: "https://www.instagram.com/6.00zee/" }
+          ],
           star: {
             S: "에이블리 블랙프라이데이 시즌을 맞아 수많은 할인 상품 속에서 무엇을 사야 할지 결정하지 못하는 20대 패션 소비자의 고민을 포착했습니다.",
             T: "단순 상품 나열이 아니라 시청자가 '나중에 다시 보고 구매하고 싶게 만드는' 실용적 큐레이션 콘텐츠로 높은 저장·공유 지표를 달성하는 것이 과제였습니다.",
@@ -1185,6 +1223,10 @@
           filterKey: "PR·캠페인",
           title: "쿠이프(CUIF) 연천 체류형 러닝 관광 브랜딩 기획",
           summary: "연천 지역 관광의 짧은 체류 시간과 참여형 콘텐츠 부족 문제를 해결하기 위해, 연천의 자연환경에 '러닝'이라는 라이프스타일 브랜드 경험을 결합한 지속가능 관광 캠페인을 제안해 장려상을 수상했습니다.",
+          gallery: [
+            { src: "yeoncheon-1.png", alt: "연천 체류형 러닝 관광 기획서 슬라이드 1" },
+            { src: "yeoncheon-2.png", alt: "연천 체류형 러닝 관광 기획서 슬라이드 2" }
+          ],
           stats: [
             { value: "장려상 수상", label: "쿠이프(CUIF) 아이디어 기획" },
             { value: "체류형 BX", label: "자연환경 × 러닝 라이프스타일 결합" }
@@ -1249,6 +1291,10 @@
           filterKey: "체험형·BTL",
           title: "참여형 전시·이벤트 및 시니어 친화 프로토타입 기획 (수궁야행 · 미래 운동회 · 3D Fous)",
           summary: "관객의 자발적 참여를 유도하는 체험형 마케팅(BTL) 감각을 바탕으로, 상황 선택형 진로 전시 ‘수궁야행’, 세대 통합 릴레이 게임 ‘미래 운동회’, 3D Fous 인턴십 치매 예방 게임 프로토타입을 기획·제작했습니다.",
+          gallery: [
+            { src: "sugung-1.png", alt: "수궁야행 인터랙티브 전시 화면 1" },
+            { src: "sugung-2.png", alt: "수궁야행 인터랙티브 전시 화면 2" }
+          ],
           stats: [
             { value: "3개 프로젝트", label: "전시 · 운동회 · 인턴십 프로토타입" },
             { value: "수업 예시작", label: "1개월 내 시연 및 우수 사례 선정" }
@@ -1468,7 +1514,17 @@
         ? PORTFOLIO_DATA.projects
         : PORTFOLIO_DATA.projects.filter(p => p.filterKey === filter);
 
-      wrapper.innerHTML = filtered.map(proj => `
+      wrapper.innerHTML = filtered.map(proj => {
+        const validGallery = (proj.gallery || []).filter(g => g && g.src);
+        const galleryHtml = validGallery.length
+          ? `<div class="project-gallery" id="gallery-${proj.num}">${validGallery.map(g => `
+              <div class="project-thumb-card">
+                <img src="${g.src}" alt="${g.alt || proj.title}" onload="this.parentElement.style.display='flex'" onerror="this.parentElement.style.display='none'; checkGalleryVisibility('gallery-${proj.num}');" />
+              </div>
+            `).join("")}</div>`
+          : "";
+
+        return `
         <article class="project-block">
           <div class="project-index-col">
             <div class="project-num">${proj.num}</div>
@@ -1478,6 +1534,7 @@
             <span class="project-category">${proj.category}</span>
             <h3 class="project-title">${proj.title}</h3>
             <p class="project-summary">${proj.summary}</p>
+            ${galleryHtml}
             <div class="project-stats">
               ${proj.stats.map(s => `
                 <div class="stat-box">
@@ -1498,7 +1555,21 @@
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
+
+      document.querySelectorAll(".project-gallery").forEach(gal => {
+        checkGalleryVisibility(gal.id);
+      });
+    }
+
+    function checkGalleryVisibility(galleryId) {
+      const gal = document.getElementById(galleryId);
+      if (!gal) return;
+      const visibleCards = [...gal.querySelectorAll(".project-thumb-card")].filter(
+        el => el.style.display !== "none"
+      );
+      gal.style.display = visibleCards.length > 0 ? "grid" : "none";
     }
 
     function openStarModal(num) {
