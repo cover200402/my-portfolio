@@ -360,6 +360,39 @@
       color: #A1A1AA;
     }
 
+    .exp-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .exp-thumb-card {
+      width: 132px;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      transition: var(--transition);
+    }
+
+    .exp-thumb-card:hover {
+      border-color: #8FB9AA;
+      transform: translateY(-2px);
+    }
+
+    .exp-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .exp-right {
       display: flex;
       align-items: center;
@@ -581,6 +614,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: zoom-in;
     }
 
     .project-thumb-card img {
@@ -863,6 +897,30 @@
       line-height: 1.68;
     }
 
+    .lightbox-box {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-box img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: #FFFFFF;
+    }
+
+    .lightbox-caption {
+      color: #F4F4F5;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -910,7 +968,40 @@
         gap: 8px;
       }
 
-      .exp-right {
+      .exp-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .exp-thumb-card {
+      width: 132px;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      transition: var(--transition);
+    }
+
+    .exp-thumb-card:hover {
+      border-color: #8FB9AA;
+      transform: translateY(-2px);
+    }
+
+    .exp-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .exp-right {
         justify-self: start;
       }
 
@@ -961,7 +1052,8 @@
 
   <!-- ABOUT & SKILLS 섹션 -->
   <section id="about">
-    <div class="about-copy">
+    <div class="container about-grid">
+      <div class="about-copy">
         <span class="section-eyebrow">ABOUT</span>
         <h2>사람의 마음을 움직이는<br/>참여와 바이럴을 만듭니다</h2>
         <p class="about-lead">
@@ -1040,6 +1132,15 @@
     </div>
   </div>
 
+  <!-- 이미지 확대 보기 라이트박스 -->
+  <div class="modal-backdrop" id="imageLightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <button class="modal-close" id="lightboxClose" aria-label="닫기" style="top:-16px; right:-16px;">×</button>
+      <img id="lightboxImg" src="" alt="확대 이미지" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
   <!-- 복사 알림 토스트 -->
   <div class="toast" id="toast">클립보드에 복사되었습니다.</div>
 
@@ -1052,9 +1153,9 @@
      */
     const PORTFOLIO_DATA = {
       profile: {
-        name: "신지혜", // ← 본인의 이름 또는 활동명으로 변경하세요
+        name: "홍길동", // ← 본인의 이름 또는 활동명으로 변경하세요
         photoUrl: "profile.jpg",
-        slogan: "타깃의 시선을 멈추고 행동을 이끄는 브랜드 경험을 설계합니다.",
+        slogan: "타깃의 시선을 멈추고 행동을 이끄는 이유를 만듭니다.",
         tags: [
           "#IMC·캠페인기획",
           "#PR·언론홍보",
@@ -1084,6 +1185,10 @@
           title: "미래 운동회 인터랙티브 프로그램 기획·제작",
           subtitle: "창의콘텐츠 제작세미나 · 세대 통합 체험형 이벤트 기획",
           badge: "기획·제작",
+          images: [
+            { src: "exp-sports-1.png", alt: "미래 운동회 프로그램 화면 1" },
+            { src: "exp-sports-2.png", alt: "미래 운동회 프로그램 화면 2" }
+          ],
           links: [
             { label: "미래 운동회 작품 보기", url: "https://snowball-game-6j4.pages.dev/relay" }
           ]
@@ -1093,6 +1198,10 @@
           title: "수궁야행 진로 탐색 인터랙티브 전시 기획·제작",
           subtitle: "창의콘텐츠 제작세미나 · 관객 참여형 전시 경험 설계",
           badge: "기획·제작",
+          images: [
+            { src: "exp-sugung-1.png", alt: "수궁야행 전시 현장 1" },
+            { src: "exp-sugung-2.png", alt: "수궁야행 전시 현장 2" }
+          ],
           links: [
             { label: "수궁야행 작품 보기", url: "https://sugung-treasure-room.gardenloon1.chatgpt.site/" },
             { label: "현장 스케치 게시물 보기", url: "https://www.instagram.com/p/DfQuNZPEtSo/?gwpx=ZDhhNGhpcG84OXg0" }
@@ -1100,9 +1209,13 @@
         },
         {
           period: "2026.09 – 현재",
-          title: "패션 인스타그램 릴스 채널 운영",
+          title: "패션 아이템 추천 인스타그램 릴스 채널 운영",
           subtitle: "시즈널 쇼핑 니즈 타기팅 숏폼 기획 · 단일 조회 14.6만 회 달성 (@6.00zee)",
           badge: "운영 중",
+          images: [
+            { src: "exp-fashion-1.png", alt: "패션 아이템 추천 릴스 인사이트 1" },
+            { src: "exp-fashion-2.png", alt: "패션 아이템 추천 릴스 인사이트 2" }
+          ],
           links: [
             { label: "인스타그램 (@6.00zee)", url: "https://www.instagram.com/6.00zee/" }
           ]
@@ -1112,6 +1225,10 @@
           title: "질병관리청 결핵ZERO 서포터즈 팀장",
           subtitle: "공공 보건 캠페인 영상 콘텐츠 기획·제작 및 팀 총괄 (@tb_on_air)",
           badge: "팀장 · 활동 중",
+          images: [
+            { src: "exp-tb-1.png", alt: "결핵ZERO 서포터즈 활동 1" },
+            { src: "exp-tb-2.png", alt: "결핵ZERO 서포터즈 활동 2" }
+          ],
           links: [
             { label: "인스타그램 (@tb_on_air)", url: "https://www.instagram.com/tb_on_air/" }
           ]
@@ -1121,6 +1238,10 @@
           title: "2026 VLLO(블로) 대학생 엠버서더",
           subtitle: "주식회사 비모소프트 공식 엠버서더 미션 완수 및 수료",
           badge: "수료 완료",
+          images: [
+            { src: "exp-vllo-1.png", alt: "VLLO 엠버서더 활동 1" },
+            { src: "exp-vllo-2.png", alt: "VLLO 엠버서더 활동 2" }
+          ],
           links: [
             { label: "수료증 보기", url: "vllo-certificate.png" }
           ]
@@ -1130,6 +1251,10 @@
           title: "3D Fous 표준현장실습 인턴",
           subtitle: "고령자 대상 치매 예방 기능성 게임 프로토타입 1개월 내 기획·개발",
           badge: "인턴십",
+          images: [
+            { src: "exp-3dfous-1.png", alt: "3D Fous 인턴십 프로토타입 1" },
+            { src: "exp-3dfous-2.png", alt: "3D Fous 인턴십 프로토타입 2" }
+          ],
           links: []
         },
         {
@@ -1137,6 +1262,10 @@
           title: "쿠이프(CUIF) 천생연분팀 지역 관광 브랜딩 기획",
           subtitle: "연천 체류형 러닝 브랜드 경험 제안 · 장려상 수상",
           badge: "장려상",
+          images: [
+            { src: "exp-cuif-1.png", alt: "쿠이프 연천 기획 1" },
+            { src: "exp-cuif-2.png", alt: "쿠이프 연천 기획 2" }
+          ],
           links: [
             { label: "기획서 보기", url: "yeoncheon.pdf" },
             { label: "상장 보기", url: "cuif-award.pdf" }
@@ -1147,6 +1276,10 @@
           title: "교내 광고동아리 ‘애드어바웃’",
           subtitle: "11월 11일 참여형 행사 ‘광고 생일잔치’ 기획·진행 (총 120명 참여 · 토퍼 35·송판 50·단어찾기 30)",
           badge: "활동 중",
+          images: [
+            { src: "exp-adabout-1.png", alt: "애드어바웃 광고 생일잔치 1" },
+            { src: "exp-adabout-2.png", alt: "애드어바웃 광고 생일잔치 2" }
+          ],
           links: [
             { label: "매드타임스 기사 보기", url: "https://www.madtimes.co.kr/news/articleView.html?idxno=29627" }
           ]
@@ -1156,6 +1289,10 @@
           title: "AI의료데이터 전공 학생회 홍보부 부원",
           subtitle: "2년간 전공 공식 인스타그램 운영 및 온·오프라인 홍보 콘텐츠 제작",
           badge: "2년 활동",
+          images: [
+            { src: "exp-council-1.png", alt: "학생회 홍보부 콘텐츠 1" },
+            { src: "exp-council-2.png", alt: "학생회 홍보부 콘텐츠 2" }
+          ],
           links: []
         }
       ],
@@ -1195,11 +1332,11 @@
           period: "2026.09.20 – 현재",
           category: "퍼포먼스 · 숏폼 마케팅",
           filterKey: "콘텐츠·바이럴",
-          title: "소비자 구매 고민을 해결한 패션 인스타 릴스 운영",
+          title: "소비자 구매 고민을 해결한 패션 아이템 추천 인스타 릴스 운영",
           summary: "대형 할인 시즌(에이블리 블랙프라이데이)에 소비자가 겪는 선택 피로도를 공략해 위시리스트 기반 가성비·트렌드 아이템 큐레이션 릴스를 기획했습니다. 시즈널 타이밍과 저장 유도형 구성을 결합해 높은 바이럴 확산을 이끌었습니다.",
           gallery: [
-            { src: "reels-1.png", alt: "패션 릴스 화면 1" },
-            { src: "reels-2.png", alt: "패션 릴스 화면 2" }
+            { src: "reels-1.png", alt: "패션 아이템 추천 릴스 화면 1" },
+            { src: "reels-2.png", alt: "패션 아이템 추천 릴스 화면 2" }
           ],
           stats: [
             { value: "14.6만 회", label: "단일 릴스 조회수" },
@@ -1360,8 +1497,8 @@
       ],
 
       contact: [
-        { label: "PHONE (클릭 시 복사)", value: "010-5009-2061", copyable: true },
-        { label: "EMAIL (클릭 시 복사)", value: "cover200402@gmail.com", copyable: true }
+        { label: "PHONE (클릭 시 복사)", value: "010-0000-0000", copyable: true },
+        { label: "EMAIL (클릭 시 복사)", value: "your.email@example.com", copyable: true }
       ]
     };
 
@@ -1429,23 +1566,39 @@
 
       const expEl = document.getElementById("expList");
       expEl.innerHTML = PORTFOLIO_DATA.experiences
-        .map(exp => `
-          <div class="exp-item">
-            <div class="exp-period">${exp.period}</div>
-            <div class="exp-main">
-              <h3>${exp.title}</h3>
-              <p>${exp.subtitle}</p>
+        .map((exp, idx) => {
+          const imgs = (exp.images || []).filter(img => img && img.src);
+          const galleryHtml = imgs.length
+            ? `<div class="exp-gallery" id="exp-gallery-${idx}">${imgs.map(img => `
+                <div class="exp-thumb-card" onclick="openLightbox('${img.src}', '${(img.alt || exp.title).replace(/'/g, "\'")}')">
+                  <img src="${img.src}" alt="${img.alt || exp.title}" onload="this.parentElement.style.display='flex'; checkExpGallery('exp-gallery-${idx}');" onerror="this.parentElement.style.display='none'; checkExpGallery('exp-gallery-${idx}');" />
+                </div>
+              `).join("")}</div>`
+            : "";
+
+          return `
+            <div class="exp-item">
+              <div class="exp-period">${exp.period}</div>
+              <div class="exp-main">
+                <h3>${exp.title}</h3>
+                <p>${exp.subtitle}</p>
+                ${galleryHtml}
+              </div>
+              <div class="exp-right">
+                ${(exp.links || []).map(link => `
+                  <a class="exp-link-btn" href="${link.url}" target="_blank" rel="noopener noreferrer">
+                    ↗ ${link.label}
+                  </a>
+                `).join("")}
+                <span class="exp-badge">${exp.badge}</span>
+              </div>
             </div>
-            <div class="exp-right">
-              ${(exp.links || []).map(link => `
-                <a class="exp-link-btn" href="${link.url}" target="_blank" rel="noopener noreferrer">
-                  ↗ ${link.label}
-                </a>
-              `).join("")}
-              <span class="exp-badge">${exp.badge}</span>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
+
+      document.querySelectorAll(".exp-gallery").forEach(gal => {
+        checkExpGallery(gal.id);
+      });
 
       const filterKeys = ["전체", ...new Set(PORTFOLIO_DATA.projects.map(p => p.filterKey))];
       const filtersEl = document.getElementById("projectFilters");
@@ -1520,7 +1673,7 @@
         const validGallery = (proj.gallery || []).filter(g => g && g.src);
         const galleryHtml = validGallery.length
           ? `<div class="project-gallery" id="gallery-${proj.num}">${validGallery.map(g => `
-              <div class="project-thumb-card">
+              <div class="project-thumb-card" onclick="openLightbox('${g.src}', '${(g.alt || proj.title).replace(/'/g, "\'")}')">
                 <img src="${g.src}" alt="${g.alt || proj.title}" onload="this.parentElement.style.display='flex'" onerror="this.parentElement.style.display='none'; checkGalleryVisibility('gallery-${proj.num}');" />
               </div>
             `).join("")}</div>`
@@ -1606,6 +1759,31 @@
     document.getElementById("projectModal").addEventListener("click", (e) => {
       if (e.target.id === "projectModal") {
         document.getElementById("projectModal").classList.remove("open");
+      }
+    });
+
+    function checkExpGallery(galleryId) {
+      const gal = document.getElementById(galleryId);
+      if (!gal) return;
+      const visibleCards = [...gal.querySelectorAll(".exp-thumb-card")].filter(
+        el => el.style.display !== "none"
+      );
+      gal.style.display = visibleCards.length > 0 ? "flex" : "none";
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("imageLightbox").classList.add("open");
+    }
+
+    document.getElementById("lightboxClose").addEventListener("click", () => {
+      document.getElementById("imageLightbox").classList.remove("open");
+    });
+
+    document.getElementById("imageLightbox").addEventListener("click", (e) => {
+      if (e.target.id === "imageLightbox") {
+        document.getElementById("imageLightbox").classList.remove("open");
       }
     });
 
